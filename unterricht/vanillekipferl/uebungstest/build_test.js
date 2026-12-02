@@ -30,7 +30,7 @@ function cell(children, width, o = {}) {
   return new TableCell({
     width: { size: width, type: WidthType.DXA }, borders: o.borders || box,
     shading: o.fill ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fill } : undefined,
-    margins: { top: 80, bottom: 80, left: 120, right: 120 }, verticalAlign: o.va || VerticalAlign.TOP,
+    margins: o.tight ? { top: 30, bottom: 30, left: 120, right: 120 } : { top: 80, bottom: 80, left: 120, right: 120 }, verticalAlign: o.va || VerticalAlign.TOP,
     columnSpan: o.span,
     children: (Array.isArray(children) ? children : [children]).map(c => typeof c === 'string' ? p([r(c, o.run || {})], { spacing: { after: 0 } }) : c),
   });
@@ -109,20 +109,10 @@ const s1 = [
   new Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 80 }, children: [r('Erster Durchgang: ', { bold: true }), r('Schau dir das Video zuerst nur an. Du musst noch nichts aufschreiben.')] }),
   new Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 80 }, children: [r('Zweiter Durchgang: ', { bold: true }), r('Schau dir das Video ein zweites Mal an. Notiere dabei auf dem '), r('Notizblatt (M2)', { bold: true }), r(' in Stichworten, was in jedem Schritt gemacht wird. Achte besonders auf Mengen, Zeiten, Temperaturen und Begründungen.')] }),
   new Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 80 }, children: [r('Schreiben: ', { bold: true }), r('Schreibe mithilfe der '), r('Rezeptliste (M1)', { bold: true }), r(' und deiner Notizen eine vollständige Vorgangsbeschreibung auf das '), r('Schreibblatt (M3)', { bold: true }), r('.')] }),
-  new Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 160 }, children: [r('Überprüfen: ', { bold: true }), r('Lies deinen Text am Ende noch einmal durch und hake die Checkliste unten ab.')] }),
+  new Paragraph({ numbering: { reference: 'num', level: 0 }, spacing: { after: 160 }, children: [r('Überprüfen: ', { bold: true }), r('Lies deinen Text am Ende noch einmal genau durch und fülle dabei den '), r('Selbstcheck', { bold: true }), r(' auf der letzten Seite aus. Du kannst ihn dir auch schon vor dem Schreiben ansehen.')] }),
   p([r('Bearbeitungszeit: ', { bold: true }), r('______ Minuten          '), r('Erreichbare Punkte: ', { bold: true }), r('40')], { spacing: { after: 200 } }),
-  infoBox('Checkliste: Daran denke ich', [
-    bullet([r('Überschrift: ', { bold: true }), r('Was wird hergestellt?')], 'chk'),
-    bullet([r('Einleitung: ', { bold: true }), r('Was wird gebacken, für wie viele Stück, wie lange dauert es ungefähr?')], 'chk'),
-    bullet([r('Zutaten und Arbeitsmittel ', { bold: true }), r('als übersichtliche Liste (aus M1)')], 'chk'),
-    bullet([r('Arbeitsschritte ', { bold: true }), r('vollständig und in der richtigen Reihenfolge')], 'chk'),
-    bullet([r('Genaue Angaben: ', { bold: true }), r('Mengen, Zeiten, Temperaturen, Größen')], 'chk'),
-    bullet([r('Tipps und Begründungen ', { bold: true }), r('(Warum macht man das so?)')], 'chk'),
-    bullet([r('Schluss: ', { bold: true }), r('Was passiert am Ende? Wie bewahrt man die Kipferl auf?')], 'chk'),
-    bullet([r('Präsens ', { bold: true }), r('(Gegenwart): „man knetet“, nicht „man knetete“')], 'chk'),
-    bullet([r('Unpersönlich: ', { bold: true }), r('„man“ oder Passiv („Der Teig wird geknetet.“) – kein „ich“, kein „du“')], 'chk'),
-    bullet([r('Abwechslungsreiche Satzanfänge ', { bold: true }), r('(nicht immer „dann“)')], 'chk'),
-    bullet([r('Sachlicher Stil: ', { bold: true }), r('keine Ausrufe wie „Ab in den Ofen!“')], 'chk'),
+  infoBox('Merke', [
+    p('Eine Vorgangsbeschreibung ist sachlich, genau und im Präsens geschrieben. Sie muss so genau sein, dass jemand die Vanillekipferl backen kann, ohne das Video gesehen zu haben.', { spacing: { after: 0 } }),
   ]),
 
   // ---------- M1 ----------
@@ -162,7 +152,7 @@ const s1 = [
       cell('Schritt', w[0], { fill: RED, run: { bold: true, color: 'FFFFFF' } }),
       cell('Was wird gemacht?', w[1], { fill: RED, run: { bold: true, color: 'FFFFFF' } }),
       cell('Genaue Angaben, Tipps, Warum?', w[2], { fill: RED, run: { bold: true, color: 'FFFFFF' } })] });
-    const rows = Array.from({ length: 12 }, (_, i) => new TableRow({ height: { value: i === 0 ? 1000 : 1000, rule: HeightRule.EXACT }, cantSplit: true, children: [
+    const rows = Array.from({ length: 12 }, (_, i) => new TableRow({ height: { value: 900, rule: HeightRule.EXACT }, cantSplit: true, children: [
       cell([p([r(String(i + 1), { bold: true, size: 28, color: RED })], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[0], { fill: SOFT, va: VerticalAlign.CENTER }),
       cell(i === 0 ? [p([r('Hände waschen, Zutaten abwiegen, Butter in kleine Würfel schneiden', { italics: true, color: GREY })], { spacing: { after: 0 } })] : '', w[1]),
       cell(i === 0 ? [p([r('Butter erst zum Schluss aus dem Kühlschrank → muss kalt sein', { italics: true, color: GREY })], { spacing: { after: 0 } })] : '', w[2]),
@@ -179,15 +169,13 @@ const s1 = [
   spacer(120),
   p([r('Zutaten und Arbeitsmittel', { bold: true })], { spacing: { after: 0 } }), lines(8),
   spacer(120),
-  p([r('Arbeitsschritte', { bold: true })], { spacing: { after: 0 } }), lines(10),
-  p([r('Arbeitsschritte (Fortsetzung)', { bold: true })], { spacing: { after: 0 }, pageBreakBefore: true }), lines(26),
-  p([r('Arbeitsschritte (Fortsetzung)', { bold: true })], { spacing: { after: 0 }, pageBreakBefore: true }), lines(16),
+  p([r('Arbeitsschritte', { bold: true })], { spacing: { after: 0 }, keepNext: true }), lines(46),
   spacer(120),
-  p([r('Schluss', { bold: true }), r('  (Was passiert am Ende? Aufbewahrung, Tipp)', { color: GREY })], { spacing: { after: 0 } }), lines(7),
+  p([r('Schluss', { bold: true }), r('  (Was passiert am Ende? Aufbewahrung, Tipp)', { color: GREY })], { spacing: { after: 0 }, keepNext: true }), lines(6),
 
-  // ---------- Bewertung ----------
-  h1b('Bewertung'),
-  p([r('Wird von der Lehrkraft ausgefüllt.', { color: GREY })], { spacing: { after: 140 } }),
+  // ---------- Selbstcheck ----------
+  h1b('Selbstcheck'),
+  p([r('Lies deine Vorgangsbeschreibung in Ruhe durch. Kreuze bei jeder Frage ehrlich an. Wo du „teilweise“ oder „noch nicht“ ankreuzt, kannst du deinen Text jetzt noch verbessern.', { color: GREY })], { spacing: { after: 140 } }),
 ];
 
 const CRIT = [
@@ -217,9 +205,36 @@ function ratingTable() {
   rows.push(new TableRow({ children: [cell('Gesamt', w[0], { fill: SOFT, run: { bold: true, size: 26 } }), cell('40', w[1], { fill: SOFT, run: { bold: true, size: 26 } }), cell('', w[2], { fill: SOFT })] }));
   return table(w, rows);
 }
-s1.push(ratingTable(), spacer(240),
-  table([TW], [new TableRow({ height: { value: 2000, rule: HeightRule.ATLEAST }, children: [cell([p([r('Rückmeldung:', { bold: true })])], TW)] })]),
-  spacer(200), p([r('Note: ____________          Unterschrift: ______________________________', { bold: true })]));
+const SELF = [
+  ['Aufbau', ['Hat mein Text eine passende Überschrift?',
+    'Steht in der Einleitung, was gebacken wird, wie viele Stück es werden und wie lange es ungefähr dauert?',
+    'Habe ich alle Zutaten und Arbeitsmittel vollständig und übersichtlich aufgelistet?',
+    'Ist mein Hauptteil übersichtlich gegliedert (Absätze oder Nummern)?',
+    'Habe ich einen Schluss geschrieben (Auskühlen, Aufbewahren)?']],
+  ['Inhalt', ['Habe ich alle 12 Schritte beschrieben? (Vergleiche mit deinem Notizblatt M2.)',
+    'Stimmt die Reihenfolge der Schritte?',
+    'Habe ich genaue Angaben gemacht (Mengen, Zeiten, Temperatur, Größen)?',
+    'Habe ich wichtige Tipps begründet (mit „weil“, „damit“ oder „denn“)?']],
+  ['Sprache', ['Steht mein ganzer Text im Präsens (Gegenwart)?',
+    'Habe ich „man“ oder das Passiv benutzt und kein „ich“ oder „du“?',
+    'Klingt mein Text sachlich, ohne Ausrufe wie „Ab in den Ofen!“?',
+    'Fangen meine Sätze unterschiedlich an (nicht immer „dann“)?',
+    'Habe ich treffende Verben benutzt (z. B. verkneten, wälzen, vorheizen)?',
+    'Habe ich auf Rechtschreibung und Zeichensetzung geachtet?']],
+];
+function selfTable() {
+  const w = [6338, 1100, 1100, 1100];
+  const head = (t, i) => cell([p([r(t, { bold: true, color: 'FFFFFF', size: 20 })], { alignment: i ? AlignmentType.CENTER : AlignmentType.LEFT, spacing: { after: 0 } })], w[i], { fill: RED, va: VerticalAlign.CENTER });
+  const box_ = i => cell([p([r('☐', { size: 28 })], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[i], { va: VerticalAlign.CENTER, tight: true });
+  const rows = [new TableRow({ tableHeader: true, children: ['Frage', 'ja', 'teilweise', 'noch nicht'].map(head) })];
+  SELF.forEach(([group, qs]) => {
+    rows.push(new TableRow({ cantSplit: true, children: [cell(group, w[0] + w[1] + w[2] + w[3], { span: 4, fill: SOFT, run: { bold: true } })] }));
+    qs.forEach(q => rows.push(new TableRow({ cantSplit: true, children: [cell(q, w[0], { tight: true }), box_(1), box_(2), box_(3)] })));
+  });
+  return table(w, rows);
+}
+s1.push(selfTable(), spacer(240),
+  p([r('Das mache ich beim nächsten Mal besser:', { bold: true })], { spacing: { after: 0 }, keepNext: true }), lines(3));
 
 // =================== LÖSUNG ===================
 const SOL = [
@@ -236,7 +251,7 @@ const SOL = [
   ['Blech herausnehmen, kurz abkühlen lassen, Kipferl im Zucker wälzen', 'Topflappen; ca. 2 Min.; noch warm, weil der Zucker dann besser haftet; vorsichtig, brechen leicht'],
   ['Kipferl auf dem Kuchengitter auskühlen lassen und aufbewahren', 'vollständig auskühlen; in einer Blechdose mehrere Wochen haltbar'],
 ];
-const s2 = [
+const s2 = () => [
   h1('Lösung zum Übungstest (Lehrkraft)'),
   h2('M2  Notizblatt: Erwartungshorizont'),
   (() => {
@@ -255,11 +270,13 @@ const s2 = [
   bullet('Die Zutatenliste darf aus M1 abgeschrieben werden. Punkte gibt es nur, wenn sie vollständig und übersichtlich ist.'),
   bullet('Für den späteren Leistungsnachweis können Sie den Wortspeicher (M1) und das Beispiel im Notizblatt (M2) entfernen, um den Schwierigkeitsgrad zu erhöhen.'),
   bullet('Die ausformulierte Musterlösung steht in der Datei „Lehrkraft-Info.md“ im Ordner des Videos.'),
+  new Paragraph({ heading: 'Heading2', pageBreakBefore: true, children: [r('Bewertungsraster (40 Punkte)')] }),
+  ratingTable(),
 ];
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, 'Uebungstest_Vorgangsbeschreibung_Vanillekipferl.docx'), await Packer.toBuffer(docBase([s1], 'Übungstest Vorgangsbeschreibung')));
-  fs.writeFileSync(path.join(OUT, 'Loesung_Uebungstest_Vanillekipferl.docx'), await Packer.toBuffer(docBase([s2], 'Lösung Übungstest')));
+  fs.writeFileSync(path.join(OUT, 'Loesung_Uebungstest_Vanillekipferl.docx'), await Packer.toBuffer(docBase([s2()], 'Lösung Übungstest')));
   console.log('ok');
 })();
