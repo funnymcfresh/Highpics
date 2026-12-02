@@ -1,0 +1,484 @@
+{
+ "duration": 214.35,
+ "scenes": [
+  {
+   "kind": "intro",
+   "step": null,
+   "lines": [
+    {
+     "text": "Stopp! Bevor du weiterscrollst: Das hier sind die besten Weihnachtscookies, die du je gegessen hast. Kein Witz.",
+     "start": 1.3,
+     "end": 7.14
+    },
+    {
+     "text": "Außen crunchy, innen soft, und das Ganze in einer halben Stunde. Klingt zu gut? Ist aber so.",
+     "start": 7.386,
+     "end": 14.325
+    },
+    {
+     "text": "Also: Schürze an, Handy weg – na gut, Handy bleibt, sonst siehst du mich ja nicht. Let's go!",
+     "start": 14.664,
+     "end": 20.306
+    }
+   ],
+   "cards": [],
+   "start": 0.0,
+   "end": 23.26
+  },
+  {
+   "kind": "ingredients",
+   "step": null,
+   "lines": [
+    {
+     "text": "Das brauchst du für ungefähr 20 Cookies – schreib mit:",
+     "start": 23.96,
+     "end": 27.397
+    },
+    {
+     "text": "125 Gramm weiche Butter. Weich! Nicht geschmolzen, nicht steinhart aus dem Kühlschrank.",
+     "start": 27.851,
+     "end": 34.392
+    },
+    {
+     "text": "100 Gramm braunen Zucker – der macht das Karamell-Feeling.",
+     "start": 34.905,
+     "end": 38.543
+    },
+    {
+     "text": "50 Gramm weißen Zucker,",
+     "start": 39.015,
+     "end": 40.62
+    },
+    {
+     "text": "1 Päckchen Vanillezucker,",
+     "start": 40.943,
+     "end": 43.275
+    },
+    {
+     "text": "1 Ei,",
+     "start": 43.632,
+     "end": 44.943
+    },
+    {
+     "text": "200 Gramm Mehl,",
+     "start": 45.281,
+     "end": 47.104
+    },
+    {
+     "text": "einen halben Teelöffel Backpulver,",
+     "start": 47.455,
+     "end": 48.73
+    },
+    {
+     "text": "1 Teelöffel Zimt – weil Weihnachten, ganz klar,",
+     "start": 49.056,
+     "end": 50.586
+    },
+    {
+     "text": "1 Prise Salz, der geheime Gamechanger,",
+     "start": 50.994,
+     "end": 53.805
+    },
+    {
+     "text": "und 100 Gramm Schokotropfen. Oder mehr. Ich sag's keinem.",
+     "start": 54.134,
+     "end": 58.406
+    }
+   ],
+   "list": [
+    [
+     "125 g",
+     "weiche Butter",
+     1
+    ],
+    [
+     "100 g",
+     "brauner Zucker",
+     2
+    ],
+    [
+     "50 g",
+     "weißer Zucker",
+     3
+    ],
+    [
+     "1 Päckchen",
+     "Vanillezucker",
+     4
+    ],
+    [
+     "1",
+     "Ei",
+     5
+    ],
+    [
+     "200 g",
+     "Mehl",
+     6
+    ],
+    [
+     "½ TL",
+     "Backpulver",
+     7
+    ],
+    [
+     "1 TL",
+     "Zimt",
+     8
+    ],
+    [
+     "1 Prise",
+     "Salz",
+     9
+    ],
+    [
+     "100 g",
+     "Schokotropfen",
+     10
+    ]
+   ],
+   "cards": [],
+   "start": 23.26,
+   "end": 61.2
+  },
+  {
+   "kind": "tools",
+   "step": null,
+   "lines": [
+    {
+     "text": "Dein Equipment: Küchenwaage, Rührschüssel, Handrührgerät, ein Esslöffel, Backblech mit Backpapier, Topflappen und ein Kuchengitter.",
+     "start": 61.9,
+     "end": 71.36
+    },
+    {
+     "text": "Fertig ist das Setup.",
+     "start": 71.65,
+     "end": 72.981
+    }
+   ],
+   "list": [
+    [
+     "",
+     "Küchenwaage",
+     0
+    ],
+    [
+     "",
+     "Rührschüssel",
+     0
+    ],
+    [
+     "",
+     "Handrührgerät",
+     0
+    ],
+    [
+     "",
+     "Esslöffel",
+     0
+    ],
+    [
+     "",
+     "Backblech mit Backpapier",
+     0
+    ],
+    [
+     "",
+     "Topflappen",
+     0
+    ],
+    [
+     "",
+     "Kuchengitter",
+     0
+    ]
+   ],
+   "cards": [],
+   "start": 61.2,
+   "end": 75.86
+  },
+  {
+   "kind": "oven",
+   "step": 1,
+   "lines": [
+    {
+     "text": "Pro-Tipp Nummer eins, und den vergessen echt alle: Ofen zuerst an! 180 Grad, Ober- und Unterhitze.",
+     "start": 76.56,
+     "end": 81.468
+    },
+    {
+     "text": "Dann ist er nämlich heiß, wenn dein Teig ready ist. Backpapier aufs Blech – done.",
+     "start": 81.767,
+     "end": 89.12
+    }
+   ],
+   "cards": [
+    [
+     "180 °C",
+     0
+    ],
+    [
+     "Ober-/Unterhitze",
+     0
+    ],
+    [
+     "Backpapier",
+     1
+    ]
+   ],
+   "start": 75.86,
+   "end": 90.22
+  },
+  {
+   "kind": "cream",
+   "step": 2,
+   "lines": [
+    {
+     "text": "Jetzt wird's real: Butter, brauner Zucker, weißer Zucker und Vanillezucker in die Schüssel.",
+     "start": 90.92,
+     "end": 97.165
+    },
+    {
+     "text": "Mixer an und etwa 2 Minuten rühren, bis das Ganze hell und richtig schön cremig ist.",
+     "start": 97.165,
+     "end": 104.403
+    },
+    {
+     "text": "Schau dir diese Textur an – absolut satisfying.",
+     "start": 104.695,
+     "end": 106.155
+    }
+   ],
+   "cards": [
+    [
+     "ca. 2 Minuten",
+     1
+    ],
+    [
+     "hell und cremig",
+     1
+    ]
+   ],
+   "start": 90.22,
+   "end": 107.46
+  },
+  {
+   "kind": "egg",
+   "step": 3,
+   "lines": [
+    {
+     "text": "Ei rein, kurz unterrühren. Easy.",
+     "start": 108.16,
+     "end": 110.692
+    }
+   ],
+   "cards": [
+    [
+     "1 Ei",
+     0
+    ],
+    [
+     "kurz unterrühren",
+     0
+    ]
+   ],
+   "start": 107.46,
+   "end": 111.98
+  },
+  {
+   "kind": "flour",
+   "step": 4,
+   "lines": [
+    {
+     "text": "Und jetzt kommt der Moment, an dem die meisten ihre Cookies ruinieren. Pass auf!",
+     "start": 112.68,
+     "end": 117.233
+    },
+    {
+     "text": "Mehl, Backpulver, Zimt und Salz dazu – und dann nur ganz kurz rühren.",
+     "start": 117.661,
+     "end": 122.145
+    },
+    {
+     "text": "Sobald kein Mehl mehr zu sehen ist: Stopp! Finger weg vom Mixer!",
+     "start": 122.553,
+     "end": 126.333
+    },
+    {
+     "text": "Wer hier zu lange rührt, bekommt Cookies hart wie Ziegelsteine. Und das will wirklich niemand.",
+     "start": 126.539,
+     "end": 131.98
+    }
+   ],
+   "cards": [
+    [
+     "200 g Mehl · ½ TL Backpulver",
+     1
+    ],
+    [
+     "1 TL Zimt · 1 Prise Salz",
+     1
+    ],
+    [
+     "⚠ nur kurz rühren!",
+     2
+    ]
+   ],
+   "start": 111.98,
+   "end": 133.08
+  },
+  {
+   "kind": "choc",
+   "step": 5,
+   "lines": [
+    {
+     "text": "Jetzt mein Lieblingsteil: die Schokolade! Die hebst du mit dem Löffel unter. Mixer hat Feierabend.",
+     "start": 133.78,
+     "end": 139.88
+    }
+   ],
+   "cards": [
+    [
+     "100 g Schokotropfen",
+     0
+    ],
+    [
+     "mit dem Löffel unterheben",
+     0
+    ]
+   ],
+   "start": 133.08,
+   "end": 140.98
+  },
+  {
+   "kind": "portion",
+   "step": 6,
+   "lines": [
+    {
+     "text": "Mit dem Esslöffel walnussgroße Portionen abstechen, kurz zu Kugeln rollen und aufs Blech.",
+     "start": 141.68,
+     "end": 146.908
+    },
+    {
+     "text": "Und ganz wichtig: Abstand halten! So ungefähr 5 Zentimeter. Die Dinger laufen im Ofen auseinander – sonst hast du am Ende einen einzigen Riesen-Cookie.",
+     "start": 147.249,
+     "end": 156.283
+    },
+    {
+     "text": "Wobei … eigentlich auch nicht schlecht.",
+     "start": 156.576,
+     "end": 159.092
+    },
+    {
+     "text": "Noch leicht flach drücken – perfekt.",
+     "start": 159.587,
+     "end": 161.91
+    }
+   ],
+   "cards": [
+    [
+     "walnussgroß",
+     0
+    ],
+    [
+     "ca. 5 cm Abstand",
+     1
+    ],
+    [
+     "leicht flach drücken",
+     3
+    ]
+   ],
+   "start": 140.98,
+   "end": 163.01
+  },
+  {
+   "kind": "bake",
+   "step": 7,
+   "lines": [
+    {
+     "text": "Ab in den Ofen, 10 bis 12 Minuten.",
+     "start": 163.71,
+     "end": 166.069
+    },
+    {
+     "text": "Jetzt kommt der Trick der Profis: Raus damit, wenn der Rand goldbraun ist, die Mitte aber noch weich aussieht.",
+     "start": 166.428,
+     "end": 172.28
+    },
+    {
+     "text": "Ich weiß, das fühlt sich falsch an. Vertrau mir! Die werden beim Abkühlen fest – und genau so werden sie innen schön soft.",
+     "start": 172.655,
+     "end": 180.04
+    }
+   ],
+   "cards": [
+    [
+     "10–12 Minuten",
+     0
+    ],
+    [
+     "Rand goldbraun",
+     1
+    ],
+    [
+     "Mitte noch weich",
+     1
+    ]
+   ],
+   "start": 163.01,
+   "end": 182.64
+  },
+  {
+   "kind": "cool",
+   "step": 8,
+   "lines": [
+    {
+     "text": "Topflappen an und Blech raus. Jetzt brauchst du starke Nerven: 5 Minuten auf dem Blech liegen lassen! Wenn du sie sofort anfasst, zerbröseln sie dir.",
+     "start": 183.34,
+     "end": 193.161
+    },
+    {
+     "text": "Danach ab aufs Kuchengitter und komplett auskühlen lassen.",
+     "start": 193.549,
+     "end": 196.929
+    }
+   ],
+   "cards": [
+    [
+     "Topflappen!",
+     0
+    ],
+    [
+     "5 Minuten auf dem Blech",
+     0
+    ],
+    [
+     "dann aufs Kuchengitter",
+     1
+    ]
+   ],
+   "start": 182.64,
+   "end": 198.36
+  },
+  {
+   "kind": "outro",
+   "step": null,
+   "lines": [
+    {
+     "text": "In einer Keksdose halten sie eine Woche. Theoretisch. Bei mir haben sie es noch nie über den zweiten Tag geschafft.",
+     "start": 199.06,
+     "end": 205.362
+    },
+    {
+     "text": "Wenn du sie nachbackst, sag mir, wie sie geworden sind! Frohe Weihnachten – und bis zum nächsten Mal in der Winterbackstube!",
+     "start": 205.781,
+     "end": 211.75
+    }
+   ],
+   "cards": [],
+   "start": 198.36,
+   "end": 214.35
+  }
+ ]
+}
