@@ -438,7 +438,6 @@ S.cream = (sc, t) => {
   const bx = 450, by = 430, bw = 430;
   bowl(bx, by, bw, () => {
     if (t < t1 + 1.2) {
-      batter(bx, by, bw, '#f2e7d6', t)();
       if (t > 1.5) { ctx.save(); ctx.translate(bx - 60, by - 98); rr(-50, -18, 100, 36, 6); ctx.fillStyle = C.butter; ctx.fill(); ctx.restore(); }
       if (t > 2.3) heap(bx + 40, by - 78, 50, '#a8683a');
       if (t > 3.1) heap(bx + 110, by - 82, 40, '#fffdf6');
@@ -446,7 +445,7 @@ S.cream = (sc, t) => {
     } else batter(bx, by, bw, col, t, 1)();
   });
   const top = by - bw * .2 - 10;
-  drop(t, .8, bx - 60, 80, top, (x, y) => { rr(x - 50, y - 18, 100, 36, 6); ctx.fillStyle = C.butter; ctx.fill(); ctx.strokeStyle = '#d9b84a'; ctx.lineWidth = 2; ctx.stroke(); }, 'Butter');
+  drop(t, .8, bx - 60, 80, top, (x, y) => pic('butter', x, y, 150), 'Butter');
   drop(t, 1.6, bx + 40, 80, top, (x, y) => heap(x, y, 40, '#a8683a'), 'brauner Zucker');
   drop(t, 2.4, bx + 110, 80, top, (x, y) => heap(x, y, 32, '#fffdf6'), 'weißer Zucker');
   drop(t, 3.2, bx - 130, 80, top, (x, y) => { rr(x - 28, y - 36, 56, 72, 6); ctx.fillStyle = '#4f7ea8'; ctx.fill(); text('V', x, y, 30, '#fff', 'center', 900); }, 'Vanillezucker');
@@ -532,14 +531,14 @@ S.choc = (sc, t) => {
     ctx.save(); ctx.globalAlpha = z; for (let i = 0; i < 3; i++) text('Z', 880 + i * 26, 380 - i * 26 - Math.sin(t * 2 + i) * 4, 22 + i * 6, C.soft, 'center', 800); ctx.restore(); }
 };
 
-function trayPos(i) { const c = i % 4, r = Math.floor(i / 4); return [235 + c * 140, 300 + r * 92]; }
+function trayPos(i) { const c = i % 4, r = Math.floor(i / 4); return [240 + c * 133, 290 + r * 84]; }
 S.portion = (sc, t) => {
   const t1 = L(sc, 1), t2 = L(sc, 2), t3 = L(sc, 3);
-  const tx = 140, ty = 230, tw = 600, th = 290;
+  const tx = 140, ty = 215, tw = 600, th = 330;
   const giant = Math.min(easeOut(prog(t, t2 - 2.4, t2 - 1.6)), 1 - prog(t, t3 - .5, t3));
   tray(tx, ty, tw, th, 1);
   const n = Math.floor(clamp((t - .9) / (t1 - .6)) * 12 + .001);
-  ctx.save(); ctx.beginPath(); ctx.rect(tx + 14, ty + 12, tw - 28, th - 24); ctx.clip();
+  ctx.save(); ctx.beginPath(); ctx.rect(tx + tw * .082, ty + th * .097, tw * .84, th * .8); ctx.clip();
   for (let i = 0; i < Math.min(n, 12); i++) {
     const [x, y] = trayPos(i), p = easeBack(prog(t, .9 + i * (t1 - .6) / 12, 1.3 + i * (t1 - .6) / 12));
     const fl = easeOut(prog(t, t3 + .2 + i * .17, t3 + .45 + i * .17));
@@ -565,9 +564,8 @@ S.bake = (sc, t) => {
   const t1 = L(sc, 1), t2 = L(sc, 2);
   const bake = prog(t, 1.4, t1 + 3);
   oven(110, 70, 520, 450, '180 °C', 1, (wx, wy, ww, wh) => {
-    ctx.fillStyle = '#5d646b'; ctx.fillRect(wx + 10, wy + wh / 2 + 40, ww - 20, 10);
     const slide = ease(prog(t, .2, 1.4));
-    for (let i = 0; i < 4; i++) cookie(wx + 70 + i * 100 - (1 - slide) * 420, wy + wh / 2 + 22, 40, bake, 1, i + 3);
+    for (let i = 0; i < 3; i++) cookie(wx + ww / 2 + (i - 1) * ww * .31 - (1 - slide) * 420, wy + wh * .62, ww * .14, bake, 1, i + 3);
   });
   const c = easeOut(prog(t, .6, 1.2)); if (c > 0) { ctx.save(); ctx.globalAlpha = c; const m = Math.round(lerp(0, 12, bake));
     clock(760, 260, 74, bake * 12 / 60, m + ' Min.'); ctx.restore(); }
@@ -588,8 +586,8 @@ S.cool = (sc, t) => {
   if (phaseB < 1) {
     ctx.save(); ctx.globalAlpha = 1 - phaseB;
     const s = ease(prog(t, .3, 1.6)), tx = lerp(-700, 140, s), ty = 260;
-    tray(tx, ty, 560, 240, 1);
-    for (let i = 0; i < 12; i++) { const c = i % 4, r = Math.floor(i / 3) % 3; cookie(tx + 90 + c * 128, ty + 55 + Math.floor(i / 4) * 68, 34, 1, 1, i + 1); }
+    tray(tx, ty, 560, 270, 1);
+    for (let i = 0; i < 12; i++) { const c = i % 4; cookie(tx + 100 + c * 120, ty + 70 + Math.floor(i / 4) * 66, 32, 1, 1, i + 1); }
     mitt(tx - 10, ty + 120, 110, 1); mitt(tx + 570, ty + 120, 110, -1);
     const c = easeOut(prog(t, 3, 3.6)); if (c > 0) { ctx.save(); ctx.globalAlpha *= c; const fr = prog(t, 3.4, t1 - .6);
       clock(855, 395, 60, fr * 5 / 60, Math.min(5, Math.floor(fr * 5 + .001)) + ' Min.'); ctx.restore(); }
@@ -659,4 +657,6 @@ window.drawFrame = (T) => {
   if (i === scenes.length - 1 && lt > dur - 1) { ctx.fillStyle = `rgba(0,0,0,${prog(lt, dur - 1, dur)})`; ctx.fillRect(0, 0, W, H); }
 };
 window.grab = (T, q) => { drawFrame(T); return cv.toDataURL('image/jpeg', q); };
-</script></body></html>
+</script>
+<script src="assets_layer.js"></script>
+</body></html>

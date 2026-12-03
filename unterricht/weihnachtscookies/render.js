@@ -6,10 +6,10 @@ const fs = require('fs'), path = require('path');
 (async () => {
   const dir = process.argv[2], mode = process.argv[3] || 'video';
   const tl = JSON.parse(fs.readFileSync(path.join(dir, 'timeline.json'), 'utf8'));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.goto('file://' + path.join(__dirname, "render.html"));
-  await page.evaluate(async t => { await document.fonts.load('700 20px Inter'); await document.fonts.load('600 20px Inter'); await document.fonts.load('700 20px "DejaVu Serif"'); setTimeline(t); }, tl);
+  await page.evaluate(async t => { await document.fonts.load('700 20px Inter'); await document.fonts.load('600 20px Inter'); await document.fonts.load('700 20px "DejaVu Serif"'); await window.assetsReady; setTimeline(t); }, tl);
 
   if (mode === 'stills') {
     const times = (process.argv[5] || '').split(',').filter(Boolean).map(Number);
@@ -21,9 +21,15 @@ const fs = require('fs'), path = require('path');
     await browser.close(); return;
   }
 
+  // Geräusche: Zeitpunkte kommen aus dem Renderer, gemischt wird in Python
+  const ev = await page.evaluate(() => sfxEvents());
+  fs.writeFileSync(path.join(dir, 'sfx.json'), JSON.stringify(ev));
+  require('child_process').execFileSync('python3', [path.join(__dirname, 'build_sfx.py'), dir], { stdio: 'inherit' });
+  if (mode === 'audio') { await browser.close(); return; }
+
   const FPS = 25, N = Math.ceil(tl.duration * FPS), out = process.argv[4];
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-vcodec', 'mjpeg', '-framerate', String(FPS), '-i', '-',
-    '-i', path.join(dir, 'narration.wav'),
+    '-i', path.join(dir, 'mix.wav'),
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '128k', '-af', 'loudnorm=I=-16:TP=-1.5', '-shortest', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < N; f++) {
