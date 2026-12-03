@@ -13,6 +13,7 @@ const thin = { style: BorderStyle.SINGLE, size: 4, color: LINE };
 const r = (text, o = {}) => new TextRun({ text, font: FONT, ...o });
 const p = (children, o = {}) => new Paragraph({ children: Array.isArray(children) ? children : [r(children)], spacing: { after: 0 }, ...o });
 
+const NOTITLE = process.argv[2] === 'ohne';
 const STEPS = [
   'Backofen vorheizen', 'Butter und Zucker cremig rühren', 'Ei unterrühren', 'Trockene Zutaten kurz einrühren',
   'Schokotropfen unterheben', 'Teig portionieren', 'Cookies backen', 'Abkühlen lassen',
@@ -30,7 +31,8 @@ function stepCell(i) {
     margins: { top: 60, bottom: 80, left: 110, right: 110 },
     children: [
       p([r(`Schritt ${i + 1}`, { bold: true, color: RED, size: 19 })]),
-      p([r(STEPS[i], { bold: true, size: 21 })], { spacing: { after: 60 } }),
+      NOTITLE ? p([r('Überschrift:', { size: 17, color: GREY, italics: true })], { border: { bottom: thin }, spacing: { before: 60, after: 80, line: 330, lineRule: 'exact' } })
+              : p([r(STEPS[i], { bold: true, size: 21 })], { spacing: { after: 60 } }),
       p([new ImageRun({ type: 'jpg', data: fs.readFileSync(path.join(__dirname, 'bilder', `schritt${i + 1}.jpg`)), transformation: { width: IMG_W, height: IMG_H } })],
         { alignment: AlignmentType.CENTER, spacing: { after: 40 } }),
       p([r('Stichpunkte:', { size: 17, color: GREY, italics: true })]),
@@ -49,7 +51,7 @@ const head = new Table({
     new TableCell({ width: { size: TW - 5200, type: WidthType.DXA }, borders: { top: none, bottom: none, left: none, right: none },
       children: [p([r('Weihnachtscookies – die Schritte im Video', { bold: true, size: 34, color: INK })], { spacing: { after: 40 } }),
         p([r('Schau dir die Bilder an und notiere zu jedem Schritt Stichpunkte: ', { size: 20 }),
-          r('Was wird gemacht? Womit? Wie lange / wie viel? Worauf musst du achten?', { size: 20, bold: true })])] }),
+          r('Was wird gemacht? Womit? Wie lange / wie viel? Worauf musst du achten?', { size: 20, bold: true }), ...(NOTITLE ? [r(' Gib jedem Schritt eine passende Überschrift.', { size: 20 })] : [])])] }),
     new TableCell({ width: { size: 5200, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER,
       borders: { top: none, bottom: none, left: none, right: none }, shading: { type: ShadingType.CLEAR, color: 'auto', fill: SOFT },
       margins: { top: 80, bottom: 80, left: 140, right: 140 },
@@ -70,5 +72,5 @@ const doc = new Document({
     children: [head, p('', { spacing: { after: 100 } }), grid],
   }],
 });
-const out = path.join(__dirname, 'Hilfsblatt_Weihnachtscookies_Schritte.docx');
+const out = path.join(__dirname, NOTITLE ? 'Hilfsblatt_Weihnachtscookies_Schritte_ohne_Titel.docx' : 'Hilfsblatt_Weihnachtscookies_Schritte.docx');
 Packer.toBuffer(doc).then(b => { fs.writeFileSync(out, b); console.log(out); });
