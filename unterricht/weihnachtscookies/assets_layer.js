@@ -267,7 +267,7 @@ window.drawFrame = (T) => {
   cards(sc, lt);
   stepBadge(sc.step, easeOut(prog(lt, 0, .6)));
   if (sc.kind !== 'ingredients' && sc.kind !== 'tools') handle();
-  subtitle(sc, lt);
+  if (!window.NOSUB) subtitle(sc, lt);
   if (first && lt < .6) { ctx.fillStyle = `rgba(0,0,0,${1 - lt / .6})`; ctx.fillRect(0, 0, W, H); }
   if (last && lt > dur - 1) { ctx.fillStyle = `rgba(0,0,0,${prog(lt, dur - 1, dur)})`; ctx.fillRect(0, 0, W, H); }
 };

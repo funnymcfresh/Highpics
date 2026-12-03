@@ -10,6 +10,7 @@ const fs = require('fs'), path = require('path');
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await page.goto('file://' + path.join(__dirname, "render.html"));
   await page.evaluate(async t => { await document.fonts.load('700 20px Inter'); await document.fonts.load('600 20px Inter'); await document.fonts.load('700 20px "DejaVu Serif"'); await window.assetsReady; setTimeline(t); }, tl);
+  if (process.env.NOSUB) await page.evaluate(() => { window.NOSUB = true; });
 
   if (mode === 'stills') {
     const times = (process.argv[5] || '').split(',').filter(Boolean).map(Number);
