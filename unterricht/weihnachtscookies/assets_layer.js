@@ -2,7 +2,7 @@
 // und ersetzt die gezeichneten Objekte durch die illustrierten Assets.
 const IMG = {};
 const ASSETS = ['bowl', 'mixer', 'oven', 'tray', 'cookie', 'ball', 'burnt', 'mitt', 'tin', 'rack', 'egg', 'butter',
-  'plate', 'spoon', 'chips', 'flour'];
+  'plate', 'spoon', 'chips', 'flour', 'oven_towel'];
 let BG = null, NOW = 0;
 window.assetsReady = Promise.all([...ASSETS.map(n => [n, 'assets/' + n + '.png']), ['bg', 'assets/kitchen_bg.jpg']]
   .map(([n, src]) => new Promise((res, rej) => { const i = new Image(); i.onload = () => { IMG[n] = i; res(); }; i.onerror = () => rej(new Error(src)); i.src = src; })))
@@ -118,13 +118,15 @@ oven = function (x, y, w, h, temp, glow, inside) {
   const s = h / 920, iw = 843 * s, ix = x + (w - iw) / 2;
   shadow(ix + iw / 2, y + h - 6, iw * .5, 12, .22);
   ctx.drawImage(IMG.oven, ix, y, iw, h);
-  const wx = ix + 150 * s, wy = y + 250 * s, ww = 598 * s, wh = 398 * s;
+  const wx = ix + 107 * s, wy = y + 336 * s, ww = 627 * s, wh = 360 * s;
   ctx.save(); rr(wx, wy, ww, wh, 16 * s); ctx.clip();
   ctx.fillStyle = `rgba(45,32,25,${.8 * (1 - glow)})`; ctx.fillRect(wx, wy, ww, wh);
   if (glow > 0) { const g = ctx.createRadialGradient(wx + ww / 2, wy + wh / 2, 5, wx + ww / 2, wy + wh / 2, ww * .7); g.addColorStop(0, `rgba(255,190,90,${.25 * glow * (1 + .15 * Math.sin(NOW * 5))})`); g.addColorStop(1, 'rgba(255,120,30,0)'); ctx.fillStyle = g; ctx.fillRect(wx, wy, ww, wh); }
   if (inside) inside(wx, wy, ww, wh);
   ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + ww * .3, wy); ctx.lineTo(wx + ww * .12, wy + wh); ctx.lineTo(wx, wy + wh); ctx.fill();
   ctx.restore();
+  // Geschirrtuch wieder über das Fenster legen
+  ctx.drawImage(IMG.oven_towel, ix + 600 * s, y + 200 * s, 200 * s, 300 * s);
   // Digitalanzeige über der Uhr im Bedienfeld
   rr(ix + iw / 2 - 78, y + 48 * s, 156, 44, 10); ctx.fillStyle = '#1e2328'; ctx.fill(); ctx.strokeStyle = '#c9b89a'; ctx.lineWidth = 2; ctx.stroke();
   _text(temp, ix + iw / 2, y + 48 * s + 23, 26, '#ff9a3c', 'center', 700, 'JetBrains Mono');
