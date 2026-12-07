@@ -78,7 +78,7 @@ function wordBox(title, items) {
 }
 const cb = '☐';
 
-function docBase(children, title, headRight) {
+function docBase(children, title, headRight, headLeft = 'Deutsch 6 · Leistungsnachweis Vorgangsbeschreibung') {
   return new Document({
     creator: 'J. Höfle', title,
     styles: {
@@ -102,7 +102,7 @@ function docBase(children, title, headRight) {
       headers: { default: new Header({ children: [new Paragraph({
         tabStops: [{ type: TabStopType.RIGHT, position: TW }],
         border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: RED, space: 4 } },
-        children: [r('Deutsch 6 · Leistungsnachweis Vorgangsbeschreibung', { size: 18, color: GREY }), r('\t' + headRight, { size: 18, color: GREY })] })] }) },
+        children: [r(headLeft, { size: 18, color: GREY }), r('\t' + headRight, { size: 18, color: headRight === 'LÖSUNG' ? BLUE : GREY, bold: headRight === 'LÖSUNG' })] })] }) },
       footers: { default: new Footer({ children: [new Paragraph({
         tabStops: [{ type: TabStopType.RIGHT, position: TW }],
         children: [r('© J. Höfle - Mittelschule Dietmannsried', { size: 16, color: GREY }), r('\tSeite ', { size: 18, color: GREY }), new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 18, color: GREY })] })] }) },
@@ -344,12 +344,170 @@ function teacher() {
   return out;
 }
 
+// ---------------- Lösungsblatt: exakt wie der Test (leichte Fassung, Stand Word-Überarbeitung) ----------------
+const BLUE = '1F5FAF';
+const sol = (t, o = {}) => r(t, { color: BLUE, bold: true, ...o });
+const solNote = t => r('  ' + t, { color: BLUE, italics: true, size: 18 });
+const X = '☒';
+// Zeilen mit Lösungstext (Text wird auf die Zeilen verteilt)
+function solLines(n, height, texts, prefill = []) {
+  return table([TW], Array.from({ length: n }, (_, i) => new TableRow({
+    height: { value: height, rule: HeightRule.EXACT },
+    children: [cell([p([...(prefill[i] ? [r(prefill[i] + ' ', { color: GREY, italics: true })] : []), ...(texts[i] ? [sol(texts[i], { bold: false })] : [])], { spacing: { after: 0 } })], TW,
+      { borders: { top: none, left: none, right: none, bottom: thin }, va: VerticalAlign.BOTTOM })],
+  })));
+}
+function wrap(text, max) {
+  const out = []; let cur = '';
+  text.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > max) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); });
+  if (cur) out.push(cur); return out;
+}
+function solution() {
+  const out = [];
+  out.push(new Paragraph({ heading: 'Title', children: [r('Leistungsnachweis: Vorgangsbeschreibung')] }));
+  out.push(p([r('Weihnachtscookies backen', { size: 26, color: RED, bold: true }), r('\tLÖSUNG / ERWARTUNGSHORIZONT', { size: 24, color: BLUE, bold: true })], { tabStops: [{ type: TabStopType.RIGHT, position: TW }], spacing: { after: 180 } }));
+  { const w = [3500, 1550, 2088, 2500];
+    out.push(table(w, [new TableRow({ height: { value: 560, rule: HeightRule.ATLEAST }, children: [
+      cell([p([r('Name: ', { bold: true })], { spacing: { after: 0 } })], w[0], { va: VerticalAlign.CENTER }),
+      cell([p([r('Klasse: ', { bold: true })], { spacing: { after: 0 } })], w[1], { va: VerticalAlign.CENTER }),
+      cell([p([r('Datum: ', { bold: true })], { spacing: { after: 0 } })], w[2], { va: VerticalAlign.CENTER }),
+      cell([p([r('Punkte:  ', { bold: true }), r('____ / 50')], { spacing: { after: 0 } })], w[3], { fill: SOFT, va: VerticalAlign.CENTER }),
+    ] })])); }
+  out.push(spacer(120));
+  out.push(infoBox('So läuft der Leistungsnachweis ab', [
+    np([r('Video ansehen. ', { bold: true }), r('Lies dabei schon Teil B.')]),
+    np([r('Video noch einmal ansehen. ', { bold: true }), r('Fülle dabei Teil B aus.')]),
+    np([r('Teile A, C, D und E bearbeiten. ', { bold: true }), r('Am Ende den Selbstcheck machen.')], 'num', 0),
+  ]));
+  out.push(spacer(160));
+  { const w = [900, 7038, 1700];
+    out.push(table(w, [new TableRow({ tableHeader: true, children: [hc('Teil', w[0]), hc('Inhalt', w[1]), hc('Punkte', w[2], AlignmentType.CENTER)] }),
+      ...PARTS.map(([l, t, n], i) => new TableRow({ children: [cell(l, w[0], { run: { bold: true }, fill: i % 2 ? undefined : SOFT, tight: true }), cell(t, w[1], { fill: i % 2 ? undefined : SOFT, tight: true }),
+        cell([p([r(`___ / ${n}`)], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[2], { fill: i % 2 ? undefined : SOFT, tight: true })] })),
+      new TableRow({ children: [cell('', w[0], { tight: true }), cell('Gesamt', w[1], { run: { bold: true }, tight: true }), cell([p([r('___ / 50', { bold: true })], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[2], { tight: true })] }),
+    ])); }
+
+  // ----- Teil A -----
+  out.push(teil('A', PARTS[0][1], 8));
+  out.push(task('A1', [r('Kreuze an: richtig oder falsch?', { bold: true }), solNote('je 1 P.')], 6));
+  { const w = [7438, 1100, 1100];
+    out.push(table(w, [new TableRow({ tableHeader: true, children: [hc('Aussage', w[0]), hc('richtig', w[1], AlignmentType.CENTER), hc('falsch', w[2], AlignmentType.CENTER)] }),
+      ...TF.map(([t, v], i) => new TableRow({ cantSplit: true, children: [cell(`${i + 1}. ${t}`, w[0], { tight: true }),
+        ...[1, 2].map(k => { const hit = (k === 1) === v; return cell([p([hit ? sol(X, { size: 28 }) : r(cb, { size: 28 })], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[k], { tight: true, va: VerticalAlign.CENTER }); })] }))])); }
+  out.push(task('A2', [r('Im Video sagt der Sprecher „Easy.“ und „Kein Witz!“. ', { bold: true }), r('Erkläre, warum solche Ausrufe nicht in eine Vorgangsbeschreibung gehören.', { bold: true })], 2));
+  out.push(p([r('Wörterhilfe: ', { bold: true, color: RED, size: 20 }), r('sachlich · Meinung · Leser · genau · wichtig · nachmachen', { size: 20 })], { spacing: { after: 0 }, keepNext: true }));
+  out.push(solLines(2, 420, ['eine Vorgangsbeschreibung sachlich ist (1 P.).', 'Ausrufe und Meinungen helfen dem Leser nicht, den Vorgang genau nachzumachen (1 P.).'], ['Solche Ausrufe gehören nicht hinein, weil']));
+
+  // ----- Teil B -----
+  out.push(teil('B', PARTS[1][1], 8, true));
+  out.push(p([r('Bearbeite diesen Teil beim zweiten Ansehen des Videos.', { color: GREY, italics: true })], { spacing: { after: 60 } }));
+  out.push(task('B1', [r('Ergänze die fehlenden Mengen für ca. 20 Cookies.', { bold: true }), solNote('je 0,5 P.')], 4));
+  out.push(wordBox('Wortkasten (jede Menge passt genau einmal)', ['½ TL', '1', '1 TL', '50 g', '100 g', '100 g', '125 g', '200 g']));
+  { const half = [ING.slice(0, 5), ING.slice(5)], w = [1700, 3119, 1700, 3119];
+    out.push(table(w, [0, 1, 2, 3, 4].map(i => new TableRow({ height: { value: 470, rule: HeightRule.ATLEAST }, children: [0, 1].flatMap(c => {
+      const [q, n, given] = half[c][i];
+      return [cell([p([given ? r(q, { bold: true }) : sol(q)], { spacing: { after: 0 } })], w[c * 2], { va: VerticalAlign.CENTER, tight: true, fill: given ? SOFT : undefined }),
+        cell(n, w[c * 2 + 1], { va: VerticalAlign.CENTER, tight: true })]; }) })))); }
+  out.push(task('B2', [r('Kreuze die vier Arbeitsmittel an, die im Video vorkommen.', { bold: true }), solNote('je 0,5 P., falsche Kreuze heben richtige auf')], 2));
+  { const RIGHT = ['Küchenwaage', 'Handrührgerät', 'Esslöffel', 'Topflappen'], w = [2410, 2409, 2410, 2409];
+    out.push(table(w, [0, 1].map(rw => new TableRow({ children: [0, 1, 2, 3].map(c => { const t = TOOLS_TICK[rw * 4 + c];
+      return cell([p(RIGHT.includes(t) ? [sol(X), r('  ' + t)] : [r(cb + '  ' + t)], { spacing: { after: 0 } })], w[c], { tight: true, borders: noBorders }); }) })))); }
+  out.push(task('B3', [r('Kreuze an.', { bold: true }), solNote('je 1 P.')], 2));
+  { const w2 = [3200, 2146, 2146, 2146];
+    const opt = (t, ok, wd) => cell([p(ok ? [sol(X), r('  ' + t)] : [r(cb + '  ' + t)], { spacing: { after: 0 } })], wd, { tight: true, borders: noBorders });
+    out.push(table(w2, [
+      new TableRow({ children: [cell('Backofentemperatur', w2[0], { run: { bold: true }, tight: true, borders: noBorders }), ...['160 °C', '180 °C', '220 °C'].map((t, i) => opt(t, i === 1, w2[i + 1]))] }),
+      new TableRow({ children: [cell('Backzeit', w2[0], { run: { bold: true }, tight: true, borders: noBorders }), ...['5–7 Minuten', '10–12 Minuten', '20–25 Minuten'].map((t, i) => opt(t, i === 1, w2[i + 1]))] }),
+    ])); }
+
+  // ----- Teil C -----
+  out.push(teil('C', PARTS[2][1], 8));
+  out.push(task('C1', [r('Die Arbeitsschritte sind durcheinandergeraten. Nummeriere sie in der richtigen Reihenfolge von 1 bis 8.', { bold: true }), solNote('je 1 P.')], 8));
+  { const w = [1000, 8638];
+    out.push(table(w, [new TableRow({ tableHeader: true, children: [hc('Nr.', w[0], AlignmentType.CENTER), hc('Arbeitsschritt', w[1])] }),
+      ...STEPS.map(([t, n]) => new TableRow({ cantSplit: true, height: { value: 540, rule: HeightRule.ATLEAST }, children: [
+        cell([p([sol(String(n), { size: 28 })], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[0], { fill: SOFT, va: VerticalAlign.CENTER }),
+        cell(t, w[1], { va: VerticalAlign.CENTER, tight: true })] }))])); }
+  out.push(p([r('Ist nur ein Paar vertauscht: 6 P.', { color: BLUE, italics: true, size: 18 })], { spacing: { before: 60, after: 0 } }));
+
+  // ----- Teil D -----
+  out.push(teil('D', PARTS[3][1], 8, true));
+  out.push(task('D1', [r('Diese Sätze stammen aus dem Video. Formuliere sie so um, dass sie in eine Vorgangsbeschreibung passen: sachlich, im Präsens, mit „man“ oder im Passiv.', { bold: true })], 8));
+  out.push(wordBox('Wörterhilfe', ['vorheizen', 'Ober-/Unterhitze', 'hinzufügen', 'unterrühren', 'nicht mehr sichtbar', 'herausnehmen', 'liegen lassen']));
+  const DSOL = [
+    ['den Backofen auf 180 °C Ober-/Unterhitze vor.', ''],
+    ['das Ei hinzugefügt und kurz untergerührt.', ''],
+    ['kein Mehl mehr zu sehen ist. Dann hört man sofort', 'mit dem Rühren auf.'],
+    ['das Blech aus dem Ofen. Die Cookies bleiben noch', 'fünf Minuten auf dem Blech liegen.'],
+  ];
+  QUOTES.forEach(([q, start], i) => {
+    out.push(new Paragraph({ keepNext: true, spacing: { before: 120, after: 40 }, tabStops: [{ type: TabStopType.RIGHT, position: TW }],
+      children: [r(`${i + 1}.  `, { bold: true, color: RED }), r(q, { italics: true }), r('\t___ / 2', { color: GREY, size: 20 })] }));
+    out.push(solLines(2, 500, DSOL[i], [start]));
+  });
+  out.push(p([r('Je Satz: 1 P. vollständiger Inhalt, 1 P. sachliche Sprache (Präsens, „man“/Passiv, keine Ausrufe). Sinngemäße Lösungen sind richtig.', { color: BLUE, italics: true, size: 18 })], { spacing: { before: 100 } }));
+
+  // ----- Teil E -----
+  out.push(teil('E', PARTS[4][1], 18, true));
+  out.push(task('E1', [r('Schreibe eine vollständige Vorgangsbeschreibung mit dem Titel „Weihnachtscookies backen“.', { bold: true })], 18));
+  out.push(p([r('Dein Text braucht eine Überschrift, eine Einleitung (Was? Für wie viele?), alle 8 Arbeitsschritte mit den genauen Angaben und einen Schluss. Die Zutatenliste musst du nicht abschreiben. Nutze deine Ergebnisse aus B, C und D.', { color: GREY })], { spacing: { after: 100 } }));
+  out.push(table([TW], [new TableRow({ children: [cell([
+    p([r('Wörterhilfe', { bold: true, color: RED, size: 20 })], { spacing: { after: 40 } }),
+    p([r('Satzanfänge: ', { bold: true }), r('Zuerst … · Danach … · Anschließend … · Nun … · Sobald …, … · Nach … Minuten … · Zum Schluss …')], { spacing: { after: 40 } }),
+    p([r('Verben: ', { bold: true }), r('vorheizen · belegen · cremig rühren · unterrühren · unterheben · abstechen · flach drücken · backen · herausnehmen · auskühlen lassen · aufbewahren')], { spacing: { after: 0 } }),
+  ], TW, { fill: SOFT })] })]));
+  const lab = t => p([r(t, { bold: true })], { spacing: { before: 80, after: 0 }, keepNext: true });
+  const STEPS_E = [
+    '1. Zuerst heizt man den Backofen auf 180 °C Ober-/Unterhitze vor und belegt ein Backblech mit Backpapier.',
+    '2. Danach werden die weiche Butter, der braune und der weiße Zucker und der Vanillezucker mit dem Handrührgerät etwa zwei Minuten hell und cremig gerührt.',
+    '3. Anschließend gibt man das Ei dazu und rührt es kurz unter.',
+    '4. Nun fügt man Mehl, Backpulver, Zimt und Salz hinzu und rührt nur so lange, bis kein Mehl mehr zu sehen ist.',
+    '5. Danach hebt man die Schokotropfen mit einem Löffel unter.',
+    '6. Mit einem Esslöffel setzt man walnussgroße Teigkugeln mit etwa 5 cm Abstand auf das Blech und drückt sie leicht flach.',
+    '7. Die Cookies backen 10 bis 12 Minuten, bis der Rand goldbraun ist. Die Mitte darf noch weich aussehen.',
+    '8. Mit Topflappen nimmt man das Blech heraus. Die Cookies bleiben fünf Minuten auf dem Blech liegen.',
+  ].flatMap(t => wrap(t, 84));
+  out.push(lab('Überschrift')); out.push(solLines(1, 540, ['Weihnachtscookies backen']));
+  out.push(lab('Einleitung')); out.push(solLines(2, 510, ['Mit diesem Rezept bäckt man etwa 20 Schoko-Zimt-Cookies.', 'Man braucht dafür ungefähr eine halbe Stunde.']));
+  out.push(lab('Arbeitsschritte')); out.push(solLines(Math.max(20, STEPS_E.length), 510, STEPS_E));
+  out.push(lab('Schluss')); out.push(solLines(2, 510, ['Danach kühlen die Cookies auf dem Kuchengitter vollständig aus.', 'In einer Keksdose halten sie etwa eine Woche.']));
+  out.push(spacer(140));
+  out.push(infoBox('Selbstcheck vor der Abgabe', CHECK.map((c, i) => p([r(cb + '  ', { size: 26 }), r(c)], { spacing: { after: i === CHECK.length - 1 ? 0 : 40 } }))));
+  out.push(spacer(200));
+  { const w = [3800, 3000, 2838];
+    out.push(table(w, [new TableRow({ height: { value: 620, rule: HeightRule.ATLEAST }, children: [
+      cell([p([r('Unterschrift:', { bold: true })], { spacing: { after: 0 } })], w[0], { fill: SOFT, va: VerticalAlign.CENTER }),
+      cell([p([r('Punkte:  ', { bold: true }), r('____ / 50')], { spacing: { after: 0 } })], w[1], { fill: SOFT, va: VerticalAlign.CENTER }),
+      cell([p([r('Note:', { bold: true })], { spacing: { after: 0 } })], w[2], { fill: SOFT, va: VerticalAlign.CENTER }),
+    ] })])); }
+
+  // ----- Korrekturhilfe Teil E + Notenschlüssel -----
+  out.push(new Paragraph({ heading: 'Heading1', pageBreakBefore: true, children: [r('Korrekturhilfe Teil E (18 P.)')] }));
+  { const w = [7238, 1200, 1200];
+    const rows = [new TableRow({ tableHeader: true, children: [hc('Kriterium', w[0]), hc('möglich', w[1], AlignmentType.CENTER), hc('erreicht', w[2], AlignmentType.CENTER)] })];
+    RASTER.forEach(([g, items]) => {
+      rows.push(new TableRow({ children: [cell(g, w[0], { fill: SOFT, run: { bold: true }, tight: true }), cell([p([r(String(items.reduce((a, [, n]) => a + n, 0)), { bold: true })], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[1], { fill: SOFT, tight: true }), cell('', w[2], { fill: SOFT, tight: true })] }));
+      items.forEach(([t, n]) => rows.push(new TableRow({ children: [cell(t, w[0], { tight: true }), cell([p([r(String(n))], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[1], { tight: true }), cell('', w[2], { tight: true })] })));
+    });
+    out.push(table(w, rows)); }
+  out.push(h2('Notenschlüssel (Vorschlag, Punkte)'));
+  { const g = [['1', '50 – 46'], ['2', '45,5 – 40,5'], ['3', '40 – 33,5'], ['4', '33 – 25'], ['5', '24,5 – 15'], ['6', '14,5 – 0']];
+    const w = g.map(() => Math.floor(TW / 6)); w[5] = TW - w[0] * 5;
+    out.push(table(w, [
+      new TableRow({ children: g.map(([n], i) => hc('Note ' + n, w[i], AlignmentType.CENTER)) }),
+      new TableRow({ children: g.map(([, s], i) => cell([p([r(s)], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], w[i], { tight: true })) }),
+    ])); }
+  out.push(p([r('Bitte an die Vereinbarung der Fachschaft anpassen.', { color: GREY })], { spacing: { before: 80 } }));
+  return out;
+}
+
 (async () => {
   const OUTD = process.argv[2] || __dirname;
   const files = [
     ['Leistungsnachweis_Weihnachtscookies_mittelschwer.docx', docBase(student(false), 'Leistungsnachweis Vorgangsbeschreibung', 'Weihnachtscookies')],
     ['Leistungsnachweis_Weihnachtscookies_leicht.docx', docBase(student(true), 'Leistungsnachweis Vorgangsbeschreibung (mit Wörterhilfe)', 'Weihnachtscookies · mit Wörterhilfe')],
     ['Erwartungshorizont_Weihnachtscookies.docx', docBase(teacher(), 'Erwartungshorizont', 'Erwartungshorizont (Lehrkraft)')],
+    ['Erwartungshorizont_Weihnachtscookies_leicht.docx', docBase(solution(), 'Erwartungshorizont Leistungsnachweis', 'LÖSUNG', 'Deutsch 6 · 1. Leistungsnachweis')],
   ];
   for (const [f, d] of files) fs.writeFileSync(path.join(OUTD, f), await Packer.toBuffer(d));
   console.log('ok');
