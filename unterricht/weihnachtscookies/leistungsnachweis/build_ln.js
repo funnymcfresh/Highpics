@@ -501,12 +501,48 @@ function solution() {
   return out;
 }
 
+// ---------------- Bewertungsraster Teil E (eigenes Blatt, je Schüler) ----------------
+function raster() {
+  const out = [];
+  out.push(new Paragraph({ heading: 'Title', spacing: { before: 0, after: 20 }, children: [r('Bewertungsraster: Vorgangsbeschreibung')] }));
+  out.push(p([r('Teil E · „Weihnachtscookies backen“', { size: 26, color: RED, bold: true })], { spacing: { after: 120 } }));
+  { const w = [4600, 2000, 3038];
+    out.push(table(w, [new TableRow({ height: { value: 560, rule: HeightRule.ATLEAST }, children: [
+      cell([p([r('Name: ', { bold: true })], { spacing: { after: 0 } })], w[0], { va: VerticalAlign.CENTER }),
+      cell([p([r('Klasse: ', { bold: true })], { spacing: { after: 0 } })], w[1], { va: VerticalAlign.CENTER }),
+      cell([p([r('Punkte:  ', { bold: true }), r('____ / 18')], { spacing: { after: 0 } })], w[2], { fill: SOFT, va: VerticalAlign.CENTER }),
+    ] })])); }
+  out.push(spacer(140));
+  const w = [5338, 1300, 1300, 1700];
+  const ctr = (t, wd, o = {}) => cell([p([r(t, o)], { alignment: AlignmentType.CENTER, spacing: { after: 0 } })], wd, { tight: true, va: VerticalAlign.CENTER, fill: o.fill });
+  const rows = [new TableRow({ tableHeader: true, children: [hc('Kriterium', w[0]), hc('möglich', w[1], AlignmentType.CENTER), hc('erreicht', w[2], AlignmentType.CENTER), hc('Bemerkung', w[3])] })];
+  RASTER.forEach(([g, items]) => {
+    const sum = items.reduce((a, [, n]) => a + n, 0);
+    rows.push(new TableRow({ children: [cell(g, w[0], { fill: SOFT, run: { bold: true }, tight: true }), ctr(String(sum), w[1], { bold: true, fill: SOFT }), ctr('', w[2], { fill: SOFT }), cell('', w[3], { fill: SOFT, tight: true })] }));
+    items.forEach(([t, n]) => rows.push(new TableRow({ cantSplit: true, height: { value: 440, rule: HeightRule.ATLEAST }, children: [cell(t, w[0], { tight: true, va: VerticalAlign.CENTER }), ctr(String(n), w[1]), ctr('', w[2]), cell('', w[3], { tight: true })] })));
+  });
+  rows.push(new TableRow({ height: { value: 560, rule: HeightRule.ATLEAST }, children: [cell([p([r('Gesamt Teil E', { bold: true })], { spacing: { after: 0 } })], w[0], { fill: SOFT, va: VerticalAlign.CENTER }), ctr('18', w[1], { bold: true, fill: SOFT }), ctr('', w[2], { fill: SOFT }), cell('', w[3], { fill: SOFT })] }));
+  out.push(table(w, rows));
+  out.push(spacer(100));
+  out.push(infoBox('Hinweise zur Bewertung', [
+    bullet('Reihenfolge: je richtig platziertem Arbeitsschritt 0,5 P. Ein fehlender Schritt kostet 0,5 P., die übrigen zählen weiter.'),
+    bullet('Genaue Angaben: je 0,5 P. für 180 °C Ober-/Unterhitze, ca. 2 Minuten, walnussgroß, 5 cm Abstand, 10–12 Minuten, 5 Minuten auf dem Blech (höchstens 3 P.).'),
+    bullet('Sprache: Einzelne Ausrutscher (z. B. ein „du“) kosten noch keinen ganzen Punkt. Durchgehend Influencer-Sprache: 0 P.'),
+    new Paragraph({ numbering: { reference: 'bul', level: 0 }, spacing: { after: 0 }, children: [r('Zutatenliste muss nicht abgeschrieben werden und gibt keine Punkte.')] }),
+  ]));
+  out.push(spacer(100));
+  out.push(p([r('Rückmeldung', { bold: true, color: RED })], { spacing: { after: 0 }, keepNext: true }));
+  out.push(lines(2, 440));
+  return out;
+}
+
 (async () => {
   const OUTD = process.argv[2] || __dirname;
   const files = [
     ['Leistungsnachweis_Weihnachtscookies_mittelschwer.docx', docBase(student(false), 'Leistungsnachweis Vorgangsbeschreibung', 'Weihnachtscookies')],
     ['Leistungsnachweis_Weihnachtscookies_leicht.docx', docBase(student(true), 'Leistungsnachweis Vorgangsbeschreibung (mit Wörterhilfe)', 'Weihnachtscookies · mit Wörterhilfe')],
     ['Erwartungshorizont_Weihnachtscookies.docx', docBase(teacher(), 'Erwartungshorizont', 'Erwartungshorizont (Lehrkraft)')],
+    ['Bewertungsraster_Vorgangsbeschreibung_Weihnachtscookies.docx', docBase(raster(), 'Bewertungsraster Vorgangsbeschreibung', 'Bewertungsraster Teil E', 'Deutsch 6 · 1. Leistungsnachweis')],
     ['Erwartungshorizont_Weihnachtscookies_leicht.docx', docBase(solution(), 'Erwartungshorizont Leistungsnachweis', 'LÖSUNG', 'Deutsch 6 · 1. Leistungsnachweis')],
   ];
   for (const [f, d] of files) fs.writeFileSync(path.join(OUTD, f), await Packer.toBuffer(d));
